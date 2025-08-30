@@ -22,14 +22,15 @@ permissions:
 
 # This allows a subsequently queued workflow run to interrupt/wait for previous runs
 concurrency:
-  group: '${{ github.workflow }} @ ${{ github.event.issue.number || github.run_id }}'
+  group: '${{ github.workflow }} @ ${{ github.event.issue.number || github.run_id
+    }}'
   cancel-in-progress: false  # true: interrupt, false = wait for
 
 jobs:
 
   labeler:
     name: Pushpin labeler
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
 
       - name: Add pushpin label on pinning an issue
@@ -37,7 +38,7 @@ jobs:
         if: github.event.action == 'pinned'
         uses: actions-ecosystem/action-add-labels@v1
         with:
-          repo:   ${{ github.repository }}
+          repo: ${{ github.repository }}
           number: ${{ github.event.issue.number }}
           labels: |
             :pushpin: pinned
@@ -47,7 +48,7 @@ jobs:
         if: github.event.action == 'unpinned'
         uses: actions-ecosystem/action-remove-labels@v1
         with:
-          repo:   ${{ github.repository }}
+          repo: ${{ github.repository }}
           number: ${{ github.event.issue.number }}
           labels: |
             :pushpin: pinned
@@ -58,7 +59,6 @@ jobs:
         run: |
           echo "$INPUT_SUMMARY"  >> $GITHUB_STEP_SUMMARY;
         env:
-          INPUT_SUMMARY: ${{ format('Issue [\#{2}]({0}/{1}/issues/{2}) should be `{3}`.',
-                                    github.server_url, github.repository,
-                                    github.event.issue.number,
-                                    github.event.action) }}
+          INPUT_SUMMARY: ${{ format('Issue [\#{2}]({0}/{1}/issues/{2}) should be
+            `{3}`.', github.server_url, github.repository, 
+            github.event.issue.number, github.event.action) }}

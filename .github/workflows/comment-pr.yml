@@ -10,7 +10,7 @@ jobs:
   upload:
     permissions:
       pull-requests: write
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: >
       ${{ github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' }}
